@@ -7,36 +7,36 @@ DAMA: Disentangled Body-Anchored Gaussians <br> for Controllable Multi-Layered A
   <a target="_blank" href="https://bernakabadayi.github.io/">Berna Kabadayi</a><sup>1,3</sup>&emsp;
   <a target="_blank" href="https://garvita-tiwari.github.io/">Garvita Tiwari</a><sup>1,2,4</sup>&emsp;
   <a target="_blank" href="https://virtualhumans.mpi-inf.mpg.de/people/pons-moll.html">Gerard Pons-Moll</a><sup>1,2,4</sup>
+  <br>
+  <sub><sup>1</sup>University of Tübingen &emsp; <sup>2</sup>Tübingen AI Center &emsp; <sup>3</sup>Max Planck Institute for Intelligent Systems <br> <sup>4</sup>Max Planck Institute for Informatics &emsp; <sup>5</sup>Zuse School ELIZA</sub>
 </p>
-
-<p align="center"> <sup>1</sup>University of Tübingen &emsp; <sup>2</sup>Tübingen AI Center &emsp; <sup>3</sup>Max Planck Institute for Intelligent Systems <br> <sup>4</sup>Max Planck Institute for Informatics &emsp; <sup>5</sup>Zuse School ELIZA </p>
-
 
 <p align="center">
   <strong>
     <a target="_blank" href="https://physhuman.github.io/">
       PhysHuman Workshop @ CVPR 2026
-    </a>(Oral)
+    </a> (Oral)
   </strong>
 </p>
 
 <p align="center">
-  <a target="_blank" href="https://danieleskandar.github.io/dama/">
-    <img src="https://img.shields.io/badge/Project-Page-blue?style=flat&logo=googlechrome&logoColor=white">
-  </a>
-  <a target="_blank" href="https://arxiv.org/pdf/2605.21001">
-    <img src="https://img.shields.io/badge/Paper-PDF-red?style=flat&logo=adobeacrobatreader&logoColor=white">
-  </a>
-  <a target="_blank" href="https://arxiv.org/abs/2605.21001">
-    <img src="https://img.shields.io/badge/arXiv-2605.21001-b31b1b?style=flat&logo=arxiv&logoColor=white">
-  </a>
-  <a target="_blank" href="https://physhuman.github.io/">
-    <img src="https://img.shields.io/badge/PhysHuman-CVPR%202026-green?style=flat">
-  </a>
+  <a target="_blank" href="https://danieleskandar.github.io/dama/"><img src="https://img.shields.io/badge/Project-Page-blue?style=flat-square" alt="Project Page"></a>
+  <a target="_blank" href="https://arxiv.org/pdf/2605.21001"><img src="https://img.shields.io/badge/Paper-PDF-red?style=flat-square" alt="Paper PDF"></a>
+  <a target="_blank" href="https://arxiv.org/abs/2605.21001"><img src="https://img.shields.io/badge/arXiv-2605.21001-b31b1b?style=flat-square" alt="arXiv 2605.21001"></a>
+  <a target="_blank" href="https://physhuman.github.io/"><img src="https://img.shields.io/badge/PhysHuman-CVPR%202026-green?style=flat-square" alt="PhysHuman @ CVPR 2026"></a>
 </p>
 
 <p align="center">
-  <img src="./assets/teaser.png" width="100%">
+<img src="assets/teaser.webp" alt="DAMA teaser: disentangled multi-layered reconstruction, transfer, stacking, and reordering of garments, animation and meshing" width="100%">
+</p>
+
+<p align="center">
+<a target="_blank" href="https://danieleskandar.github.io/dama/">
+<picture>
+<source srcset="https://github.com/danieleskandar/dama/raw/main/assets/teaser_animated.avif" type="image/avif">
+<img src="assets/teaser_animated.webp" alt="DAMA animated teaser: layered reconstruction and garment simulation" width="100%">
+</picture>
+</a>
 </p>
 
 ## 1. Installation
@@ -44,8 +44,6 @@ DAMA: Disentangled Body-Anchored Gaussians <br> for Controllable Multi-Layered A
 Tested on an `RTX 2080 Ti GPU (11 GB VRAM)` with `Python 3.9`, `PyTorch 2.7.1`, and `CUDA 11.8`.
 
 See [INSTALL.md](INSTALL.md) for environment setup and installation instructions.
-
----
 
 ## 2. Preprocessing
 
@@ -65,7 +63,7 @@ python preprocess/4D-DRESS/extract.py -d $DATASET_PATH -s $SUBJECT_ID
 ```
 
 <details>
-<summary><strong style="font-size: 0.95em;">Output</strong></summary>
+<summary><strong>Output</strong></summary>
 
 * `data/4D-DRESS/$SUBJECT_ID/raw`
 
@@ -78,7 +76,7 @@ python preprocess/4D-DRESS/normalize.py -s $SUBJECT_ID
 ```
 
 <details>
-<summary><strong style="font-size: 0.95em;">Output</strong></summary>
+<summary><strong>Output</strong></summary>
 
 * `data/4D-DRESS/$SUBJECT_ID/meshes`
 
@@ -91,7 +89,7 @@ blender -b -P preprocess/4D-DRESS/render.py -- -s $SUBJECT_ID --render_vis
 ```
 
 <details>
-<summary><strong style="font-size: 0.95em;">Arguments</strong></summary>
+<summary><strong>Arguments</strong></summary>
 
 * `-s`: subject ID
 * `--render_vis`: render 360° visualization views *(optional)*
@@ -99,7 +97,7 @@ blender -b -P preprocess/4D-DRESS/render.py -- -s $SUBJECT_ID --render_vis
 </details>
 
 <details>
-<summary><strong style="font-size: 0.95em;">Output</strong></summary>
+<summary><strong>Output</strong></summary>
 
 * `data/4D-DRESS/$SUBJECT_ID/images`
 * `data/4D-DRESS/$SUBJECT_ID/segmentation_masks`
@@ -114,7 +112,7 @@ python preprocess/create_smplx_gaussians.py -d data/4D-DRESS -s $SUBJECT_ID
 ```
 
 <details>
-<summary><strong style="font-size: 0.95em;">Arguments</strong></summary>
+<summary><strong>Arguments</strong></summary>
 
 * `-d`: dataset directory
 * `-s`: subject ID
@@ -122,13 +120,11 @@ python preprocess/create_smplx_gaussians.py -d data/4D-DRESS -s $SUBJECT_ID
 </details>
 
 <details>
-<summary><strong style="font-size: 0.95em;">Output</strong></summary>
+<summary><strong>Output</strong></summary>
 
 * `data/4D-DRESS/$SUBJECT_ID/gaussians/main/posed`
 
 </details>
-
----
 
 ## 3. Training
 
@@ -142,7 +138,7 @@ python train/train_segmentation.py \
 ```
 
 <details>
-<summary><strong style="font-size: 0.95em;">Arguments</strong></summary>
+<summary><strong>Arguments</strong></summary>
 
 * `-s`: subject directory
 * `-c`: semantic label color map
@@ -152,7 +148,7 @@ python train/train_segmentation.py \
 </details>
 
 <details>
-<summary><strong style="font-size: 0.95em;">Output</strong></summary>
+<summary><strong>Output</strong></summary>
 
 * `data/4D-DRESS/$SUBJECT_ID/gaussians/main/posed`
 * `data/4D-DRESS/$SUBJECT_ID/gaussians/main/canonical`
@@ -160,7 +156,12 @@ python train/train_segmentation.py \
 
 </details>
 
-![Segmentation](assets/00152_Inner_train_segmentation.gif)
+<p>
+<picture>
+<source srcset="https://github.com/danieleskandar/dama/raw/main/assets/00152_Inner_train_segmentation.avif" type="image/avif">
+<img src="assets/00152_Inner_train_segmentation.webp" alt="Segmentation" width="100%">
+</picture>
+</p>
 
 Train the textured layered avatar representation (Stage 3):
 
@@ -172,7 +173,7 @@ python train/train_texture.py \
 ```
 
 <details>
-<summary><strong style="font-size: 0.95em;">Arguments</strong></summary>
+<summary><strong>Arguments</strong></summary>
 
 * `-s`: subject directory
 * `-c`: semantic label color map
@@ -182,7 +183,7 @@ python train/train_texture.py \
 </details>
 
 <details>
-<summary><strong style="font-size: 0.95em;">Output</strong></summary>
+<summary><strong>Output</strong></summary>
 
 * `data/4D-DRESS/$SUBJECT_ID/gaussians/main/posed`
 * `data/4D-DRESS/$SUBJECT_ID/gaussians/main/canonical`
@@ -190,9 +191,12 @@ python train/train_texture.py \
 
 </details>
 
-![Texture](assets/00152_Inner_train_texture.gif)
-
----
+<p>
+<picture>
+<source srcset="https://github.com/danieleskandar/dama/raw/main/assets/00152_Inner_train_texture.avif" type="image/avif">
+<img src="assets/00152_Inner_train_texture.webp" alt="Texture" width="100%">
+</picture>
+</p>
 
 ## 4. Evaluation and Visualization
 
@@ -203,14 +207,14 @@ python evaluation/visualize.py -s data/4D-DRESS/$SUBJECT_ID
 ```
 
 <details>
-<summary><strong style="font-size: 0.95em;">Arguments</strong></summary>
+<summary><strong>Arguments</strong></summary>
 
 * `-s`: subject directory
 
 </details>
 
 <details>
-<summary><strong style="font-size: 0.95em;">Output</strong></summary>
+<summary><strong>Output</strong></summary>
 
 * `data/4D-DRESS/$SUBJECT_ID/vis/main/segmentation`
 * `data/4D-DRESS/$SUBJECT_ID/vis/main/texture`
@@ -226,14 +230,14 @@ python evaluation/metrics.py -s data/4D-DRESS/$SUBJECT_ID
 ```
 
 <details>
-<summary><strong style="font-size: 0.95em;">Arguments</strong></summary>
+<summary><strong>Arguments</strong></summary>
 
 * `-s`: subject directory
 
 </details>
 
 <details>
-<summary><strong style="font-size: 0.95em;">Output</strong></summary>
+<summary><strong>Output</strong></summary>
 
 * Terminal metrics table containing:
   * PSNR
@@ -244,15 +248,11 @@ python evaluation/metrics.py -s data/4D-DRESS/$SUBJECT_ID
 
 </details>
 
----
-
 ## 5. Applications
 
 Before running applications, preprocessing and training must be completed for all involved subjects.
 
 We follow the 4D-DRESS semantic labels: `0` skin, `1` hair, `2` shoes, `3` upper, `4` lower, and `5` outer.
-
----
 
 ### Retargeting
 
@@ -267,7 +267,7 @@ python applications/retarget.py \
 ```
 
 <details>
-<summary><strong style="font-size: 0.95em;">Arguments</strong></summary>
+<summary><strong>Arguments</strong></summary>
 
 * `-s`: target subject
 * `-g1` to `-g5`: source subjects for hair, shoes, upper, lower, and outer garments
@@ -278,14 +278,19 @@ python applications/retarget.py \
 </details>
 
 <details>
-<summary><strong style="font-size: 0.95em;">Output</strong></summary>
+<summary><strong>Output</strong></summary>
 
 * `data/4D-DRESS/<subject_id>/gaussians/main/retargeted`
 * `data/4D-DRESS/<subject_id>/training/retargeting`
 
 </details>
 
-![Retargeting](assets/00122_Inner_train_retargeting.gif)
+<p>
+<picture>
+<source srcset="https://github.com/danieleskandar/dama/raw/main/assets/00122_Inner_train_retargeting.avif" type="image/avif">
+<img src="assets/00122_Inner_train_retargeting.webp" alt="Retargeting" width="100%">
+</picture>
+</p>
 
 Changing the layer order changes the garment stacking configuration. The following example places the upper garment (`3`) underneath the lower garment (`4`):
 
@@ -298,9 +303,12 @@ python applications/retarget.py \
     --vis
 ```
 
-![Retargeting Reordered](assets/00122_Inner_train_retargeting_reordered.gif)
-
----
+<p>
+<picture>
+<source srcset="https://github.com/danieleskandar/dama/raw/main/assets/00122_Inner_train_retargeting_reordered.avif" type="image/avif">
+<img src="assets/00122_Inner_train_retargeting_reordered.webp" alt="Retargeting Reordered" width="100%">
+</picture>
+</p>
 
 ### Stacking
 
@@ -316,7 +324,7 @@ python applications/layer.py \
 ```
 
 <details>
-<summary><strong style="font-size: 0.95em;">Arguments</strong></summary>
+<summary><strong>Arguments</strong></summary>
 
 * `-s`: target subject
 * `-g2` to `-g5`: source subjects for shoes, upper, lower, and outer garments
@@ -327,14 +335,19 @@ python applications/layer.py \
 </details>
 
 <details>
-<summary><strong style="font-size: 0.95em;">Output</strong></summary>
+<summary><strong>Output</strong></summary>
 
 * `data/4D-DRESS/<subject_id>/gaussians/main/layered`
 * `data/4D-DRESS/<subject_id>/training/layering`
 
 </details>
 
-![Layering](assets/00188_Inner_train_layering.gif)
+<p>
+<picture>
+<source srcset="https://github.com/danieleskandar/dama/raw/main/assets/00188_Inner_train_layering.avif" type="image/avif">
+<img src="assets/00188_Inner_train_layering.webp" alt="Layering" width="100%">
+</picture>
+</p>
 
 Changing the layer order changes the garment stacking configuration. The following example places the upper garment (`3`) underneath the lower garment (`4`):
 
@@ -348,9 +361,12 @@ python applications/layer.py \
     --vis
 ```
 
-![Layering Reordered](assets/00188_Inner_train_layering_reordered.gif)
-
----
+<p>
+<picture>
+<source srcset="https://github.com/danieleskandar/dama/raw/main/assets/00188_Inner_train_layering_reordered.avif" type="image/avif">
+<img src="assets/00188_Inner_train_layering_reordered.webp" alt="Layering Reordered" width="100%">
+</picture>
+</p>
 
 ### Animation
 
@@ -375,7 +391,7 @@ python applications/animate.py \
 ```
 
 <details>
-<summary><strong style="font-size: 0.95em;">Arguments</strong></summary>
+<summary><strong>Arguments</strong></summary>
 
 * `-s`: target subject
 * `-f`: avatar version (`posed`, `retargeted`, or `layered`)
@@ -388,14 +404,18 @@ python applications/animate.py \
 </details>
 
 <details>
-<summary><strong style="font-size: 0.95em;">Output</strong></summary>
+<summary><strong>Output</strong></summary>
 
 * `data/4D-DRESS/<subject_id>/animation/main/<folder>/<animation_name>`
 
 </details>
 
-![Animation](assets/00122_Inner_one_leg_jump_circular_layers.gif)
----
+<p>
+<picture>
+<source srcset="https://github.com/danieleskandar/dama/raw/main/assets/00122_Inner_one_leg_jump_circular_layers.avif" type="image/avif">
+<img src="assets/00122_Inner_one_leg_jump_circular_layers.webp" alt="Animation" width="100%">
+</picture>
+</p>
 
 ### Mesh Extraction
 
@@ -406,7 +426,7 @@ python applications/meshify.py -s data/4D-DRESS/00122_Inner -f retargeted
 ```
 
 <details>
-<summary><strong style="font-size: 0.95em;">Arguments</strong></summary>
+<summary><strong>Arguments</strong></summary>
 
 * `-f`: avatar version to convert (`posed` or `retargeted`)
 * `--normal_map`: export meshes with normal-based colors instead of appearance colors
@@ -414,7 +434,7 @@ python applications/meshify.py -s data/4D-DRESS/00122_Inner -f retargeted
 </details>
 
 <details>
-<summary><strong style="font-size: 0.95em;">Output</strong></summary>
+<summary><strong>Output</strong></summary>
 
 * `data/4D-DRESS/<subject_id>/gaussians/main/<folder>/<garment_id>_mesh.ply`
 
